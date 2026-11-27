@@ -20,7 +20,7 @@ function FloatingContactButton() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label={t.floatingContact}
       title={t.floatingContact}
-      className="group fixed bottom-6 right-6 z-50 inline-flex items-center gap-0 hover:gap-2.5 px-3.5 py-3.5 rounded-full bg-[#4A5240] hover:bg-[#3A4132] text-[#F2F2EE] border border-black/10 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+      className="group fixed bottom-6 right-6 z-50 inline-flex items-center gap-0 hover:gap-2.5 px-3.5 py-3.5 rounded-full bg-[#4A5240] hover:bg-[#3A4132] dark:bg-[#5D6750] dark:hover:bg-[#6A755B] text-[#F2F2EE] border border-black/10 dark:border-white/15 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
     >
       <span className="relative inline-flex items-center justify-center shrink-0">
         <svg

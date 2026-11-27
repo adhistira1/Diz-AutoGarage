@@ -6,7 +6,7 @@ function AnnouncementBar() {
 
   return (
     <div
-      className="announcement-bar bg-[#4A5240] text-[#F2F2EE] overflow-hidden whitespace-nowrap py-2 text-[0.68rem] font-semibold tracking-[0.16em] uppercase border-b border-black/10"
+      className="announcement-bar bg-[#4A5240] dark:bg-[#1E201D] text-[#F2F2EE] overflow-hidden whitespace-nowrap py-2 text-[0.68rem] font-semibold tracking-[0.16em] uppercase border-b border-black/10 dark:border-white/10"
       aria-label="Store announcements"
     >
       <div className="marquee-track">

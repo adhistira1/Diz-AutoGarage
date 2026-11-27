@@ -7,8 +7,8 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
   if (cart.length === 0) {
     return (
       <main className="max-w-[1200px] mx-auto px-6 py-14">
-        <div className="editorial-border rounded-xl bg-[#E5E4DE]/60 px-6 py-16 text-center flex flex-col items-center">
-          <div className="editorial-border w-20 h-20 rounded-full bg-[#F2F2EE] flex items-center justify-center mb-5 text-[#9E7B56]">
+        <div className="editorial-border rounded-xl bg-[#E5E4DE]/60 dark:bg-[#1E201D] px-6 py-16 text-center flex flex-col items-center">
+          <div className="editorial-border w-20 h-20 rounded-full bg-[#F2F2EE] dark:bg-[#141513] flex items-center justify-center mb-5 text-[#9E7B56] dark:text-[#C49B6E]">
             <svg
               width="34"
               height="34"
@@ -26,16 +26,16 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
             </svg>
           </div>
 
-          <h1 className="font-editorial text-3xl font-semibold text-[#222423] mb-2">
+          <h1 className="font-editorial text-3xl font-semibold text-[#222423] dark:text-[#F2F2EE] mb-2">
             {t.cart.emptyTitle}
           </h1>
-          <p className="text-sm text-[#222423]/70 max-w-md mb-7">
+          <p className="text-sm text-[#222423]/70 dark:text-[#C8C7C0] max-w-md mb-7">
             {t.cart.emptyDesc}
           </p>
 
           <Link
-            to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#4A5240] hover:bg-[#3A4132] text-[#F2F2EE] text-sm font-medium transition-colors"
+            to="/products"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#4A5240] hover:bg-[#3A4132] dark:bg-[#5D6750] dark:hover:bg-[#6A755B] text-[#F2F2EE] text-sm font-medium transition-colors"
           >
             {t.cart.startShopping}
           </Link>
@@ -55,17 +55,17 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
     <main className="max-w-[1200px] mx-auto px-6 py-10">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] mb-1">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] dark:text-[#C49B6E] mb-1">
             {t.cart.summaryBadge}
           </p>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#222423]">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#222423] dark:text-[#F2F2EE]">
             {t.cart.title}
           </h1>
         </div>
 
         <Link
-          to="/"
-          className="text-sm font-medium text-[#222423]/75 hover:text-[#4A5240] transition-colors"
+          to="/products"
+          className="text-sm font-medium text-[#222423]/75 dark:text-[#C8C7C0] hover:text-[#4A5240] dark:hover:text-[#C49B6E] transition-colors"
         >
           {t.cart.continueShopping}
         </Link>
@@ -77,7 +77,7 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
             <article key={item.id} className="cart-item">
               <Link
                 to={`/product/${item.id}`}
-                className="editorial-border w-24 h-16 sm:w-28 sm:h-20 rounded-lg bg-[#F2F2EE] overflow-hidden shrink-0"
+                className="editorial-border w-24 h-16 sm:w-28 sm:h-20 rounded-lg bg-[#F2F2EE] dark:bg-[#141513] overflow-hidden shrink-0"
               >
                 <img
                   src={item.thumbnail}
@@ -89,11 +89,11 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
               <div className="flex-1 min-w-0 flex flex-col gap-1">
                 <Link
                   to={`/product/${item.id}`}
-                  className="text-sm sm:text-base font-semibold text-[#222423] hover:text-[#4A5240] transition-colors truncate"
+                  className="text-sm sm:text-base font-semibold text-[#222423] dark:text-[#F2F2EE] hover:text-[#4A5240] dark:hover:text-[#C49B6E] transition-colors truncate"
                 >
                   {item.title}
                 </Link>
-                <span className="text-xs text-[#222423]/65">
+                <span className="text-xs text-[#222423]/65 dark:text-[#A8A7A0]">
                   {t.cart.unitPrice}: {formatPrice(item.price)}
                 </span>
 
@@ -117,7 +117,7 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
                     </button>
                   </div>
 
-                  <span className="text-sm font-bold text-[#222423]">
+                  <span className="text-sm font-bold text-[#222423] dark:text-[#F2F2EE]">
                     {formatPrice(item.price * item.quantity)}
                   </span>
                 </div>
@@ -126,7 +126,7 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
               <button
                 type="button"
                 onClick={() => onRemove(item.id)}
-                className="p-2 rounded-md text-[#222423]/55 hover:text-[#9E7B56] hover:bg-[#F2F2EE] transition-colors cursor-pointer self-start"
+                className="p-2 rounded-md text-[#222423]/55 dark:text-[#A8A7A0] hover:text-[#9E7B56] dark:hover:text-[#C49B6E] hover:bg-[#F2F2EE] dark:hover:bg-[#141513] transition-colors cursor-pointer self-start"
                 aria-label={`Remove ${item.title}`}
               >
                 <svg
@@ -152,41 +152,43 @@ function CartPage({ cart = [], onUpdateQty, onRemove }) {
         </div>
 
         <aside className="order-summary-card" aria-label={t.cart.orderSummary}>
-          <h2 className="font-editorial text-2xl font-semibold text-[#222423] pb-4 border-b border-[#222423]/8">
+          <h2 className="font-editorial text-2xl font-semibold text-[#222423] dark:text-[#F2F2EE] pb-4 border-b border-[#222423]/8 dark:border-white/10">
             {t.cart.orderSummary}
           </h2>
 
-          <div className="flex flex-col gap-3 py-5 border-b border-[#222423]/8 text-sm">
-            <div className="flex items-center justify-between text-[#222423]/75">
+          <div className="flex flex-col gap-3 py-5 border-b border-[#222423]/8 dark:border-white/10 text-sm">
+            <div className="flex items-center justify-between text-[#222423]/75 dark:text-[#C8C7C0]">
               <span>{t.cart.subtotal}</span>
-              <span className="font-medium text-[#222423]">
+              <span className="font-medium text-[#222423] dark:text-[#F2F2EE]">
                 {formatPrice(subtotal)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[#222423]/75">
+            <div className="flex items-center justify-between text-[#222423]/75 dark:text-[#C8C7C0]">
               <span>{t.cart.estimatedTax}</span>
-              <span className="font-medium text-[#222423]">
+              <span className="font-medium text-[#222423] dark:text-[#F2F2EE]">
                 {formatPrice(tax)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[#222423]/75">
+            <div className="flex items-center justify-between text-[#222423]/75 dark:text-[#C8C7C0]">
               <span>{t.cart.shipping}</span>
-              <span className="font-medium text-[#4A5240]">{t.cart.free}</span>
+              <span className="font-medium text-[#4A5240] dark:text-[#C49B6E]">
+                {t.cart.free}
+              </span>
             </div>
           </div>
 
           <div className="flex items-center justify-between py-5">
-            <span className="text-sm font-semibold text-[#222423]">
+            <span className="text-sm font-semibold text-[#222423] dark:text-[#F2F2EE]">
               {t.cart.finalTotal}
             </span>
-            <strong className="text-xl font-bold text-[#222423]">
+            <strong className="text-xl font-bold text-[#222423] dark:text-[#F2F2EE]">
               {formatPrice(total)}
             </strong>
           </div>
 
           <Link
             to="/checkout"
-            className="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-md bg-[#4A5240] hover:bg-[#3A4132] text-[#F2F2EE] text-sm font-medium transition-colors"
+            className="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-md bg-[#4A5240] hover:bg-[#3A4132] dark:bg-[#5D6750] dark:hover:bg-[#6A755B] text-[#F2F2EE] text-sm font-medium transition-colors"
           >
             {t.cart.proceedToCheckout}
           </Link>

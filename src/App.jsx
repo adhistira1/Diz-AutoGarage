@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
 import AnnouncementBar from './components/AnnouncementBar';
@@ -20,6 +20,13 @@ import ProductsPage from './pages/ProductsPage';
 function App() {
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    return localStorage.getItem('theme') === 'dark';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -82,20 +89,23 @@ function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
-        <div className="min-h-screen relative bg-[#F2F2EE] text-[#222423] flex flex-col">
-          {/* Subtle Matte Paper-Grain Noise Overlay */}
-          <div
-            className="paper-grain pointer-events-none fixed inset-0 z-40 opacity-[0.03]"
-            aria-hidden="true"
-          />
+        <div className={isDark ? 'dark' : ''}>
+          <div className="min-h-screen relative bg-[#F2F2EE] dark:bg-[#141513] text-[#222423] dark:text-[#F2F2EE] flex flex-col transition-colors duration-200">
+            {/* Subtle Matte Paper-Grain Noise Overlay */}
+            <div
+              className="paper-grain pointer-events-none fixed inset-0 z-40 opacity-[0.03]"
+              aria-hidden="true"
+            />
 
-          <AnnouncementBar />
+            <AnnouncementBar />
 
-          <Navbar
-            brandName="Diz AUTOGARAGE"
-            cartCount={cartCount}
-            onOpenCart={() => setIsCartOpen(true)}
-          />
+            <Navbar
+              brandName="Diz AUTOGARAGE"
+              cartCount={cartCount}
+              onOpenCart={() => setIsCartOpen(true)}
+              isDark={isDark}
+              onToggleTheme={() => setIsDark((prev) => !prev)}
+            />
 
           <div className="flex-1">
             <Routes>
@@ -163,6 +173,7 @@ function App() {
             onUpdateQty={updateQuantity}
             onRemove={removeFromCart}
           />
+          </div>
         </div>
       </BrowserRouter>
     </LanguageProvider>

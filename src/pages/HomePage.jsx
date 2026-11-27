@@ -41,21 +41,24 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
   return (
     <main className="max-w-[1200px] mx-auto px-6 py-10 flex flex-col gap-12">
       {/* Bento-Inspired Editorial Hero */}
-      <section className="editorial-border rounded-2xl bg-[#E5E4DE]/45 px-7 py-10 sm:px-12 sm:py-14">
+      <section className="editorial-border rounded-2xl bg-[#E5E4DE]/45 dark:bg-[#1E201D] px-7 py-10 sm:px-12 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 flex flex-col items-start justify-center py-2">
             <div className="flex items-center gap-3 mb-5">
-              <span className="w-8 h-[1px] bg-[#9E7B56]" aria-hidden="true" />
-              <p className="text-[0.72rem] font-semibold tracking-[0.2em] uppercase text-[#9E7B56]">
+              <span
+                className="w-8 h-[1px] bg-[#9E7B56] dark:bg-[#C49B6E]"
+                aria-hidden="true"
+              />
+              <p className="text-[0.72rem] font-semibold tracking-[0.2em] uppercase text-[#9E7B56] dark:text-[#C49B6E]">
                 {t.hero.edition}
               </p>
             </div>
 
-            <h1 className="font-editorial text-4xl sm:text-6xl font-semibold tracking-tight text-[#222423] leading-[1.04] mb-5">
+            <h1 className="font-editorial text-4xl sm:text-6xl font-semibold tracking-tight text-[#222423] dark:text-[#F2F2EE] leading-[1.04] mb-5">
               Diz AUTOGARAGE
             </h1>
 
-            <p className="text-sm sm:text-base text-[#222423]/75 leading-relaxed mb-8 max-w-md">
+            <p className="text-sm sm:text-base text-[#222423]/75 dark:text-[#C8C7C0] leading-relaxed mb-8 max-w-md">
               {t.hero.description}
             </p>
 
@@ -63,7 +66,7 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
               <button
                 type="button"
                 onClick={() => goToProducts('all')}
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#4A5240] hover:bg-[#3A4132] hover:-translate-y-0.5 active:scale-[0.98] text-[#F2F2EE] text-sm font-medium transition-all duration-300 cursor-pointer"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#4A5240] hover:bg-[#3A4132] dark:bg-[#5D6750] dark:hover:bg-[#6A755B] hover:-translate-y-0.5 active:scale-[0.98] text-[#F2F2EE] text-sm font-medium transition-all duration-300 cursor-pointer"
               >
                 <span>{t.hero.exploreCta}</span>
                 <span
@@ -81,11 +84,11 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
                   const el = document.getElementById('catatan-kurasi');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#222423]/80 hover:text-[#222423] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#222423]/80 dark:text-[#E5E4DE] hover:text-[#222423] dark:hover:text-white transition-colors"
               >
                 <span>{t.hero.aboutCta}</span>
                 <span
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-1 text-[#9E7B56]"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-1 text-[#9E7B56] dark:text-[#C49B6E]"
                   aria-hidden="true"
                 >
                   →
@@ -101,9 +104,9 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
                   key={tile.index}
                   type="button"
                   onClick={() => goToProducts(tile.category)}
-                  className="group editorial-border text-left rounded-2xl bg-[#E5E4DE]/60 hover:bg-[#E5E4DE]/90 p-3.5 flex items-center gap-4 hover:-translate-y-1 hover:scale-[1.01] transition-all duration-500 cursor-pointer"
+                  className="group editorial-border text-left rounded-2xl bg-[#E5E4DE]/60 dark:bg-[#141513]/80 hover:bg-[#E5E4DE]/90 dark:hover:bg-[#2a2d28] p-3.5 flex items-center gap-4 hover:-translate-y-1 hover:scale-[1.01] transition-all duration-500 cursor-pointer"
                 >
-                  <div className="editorial-border w-28 h-20 rounded-xl bg-[#F2F2EE] overflow-hidden shrink-0 flex items-center justify-center">
+                  <div className="editorial-border w-28 h-20 rounded-xl bg-[#F2F2EE] dark:bg-[#1E201D] overflow-hidden shrink-0 flex items-center justify-center">
                     {tile.product ? (
                       <img
                         src={tile.product.thumbnail}
@@ -116,13 +119,13 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[0.7rem] font-semibold tracking-[0.18em] text-[#9E7B56] mb-1">
+                    <span className="block text-[0.7rem] font-semibold tracking-[0.18em] text-[#9E7B56] dark:text-[#C49B6E] mb-1">
                       {tile.index}
                     </span>
-                    <p className="font-editorial text-xl font-semibold text-[#222423] leading-tight">
+                    <p className="font-editorial text-xl font-semibold text-[#222423] dark:text-[#F2F2EE] leading-tight">
                       {tile.label}
                     </p>
-                    <p className="text-xs text-[#222423]/60 mt-1 truncate">
+                    <p className="text-xs text-[#222423]/60 dark:text-[#A8A7A0] mt-1 truncate">
                       {tile.product ? tile.product.title : t.hero.curatedPick}
                     </p>
                   </div>
@@ -136,9 +139,9 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
                 <button
                   type="button"
                   onClick={() => goToProducts(furnitureTile.category)}
-                  className="group editorial-border text-left rounded-2xl bg-[#E5E4DE]/60 hover:bg-[#E5E4DE]/90 p-4 flex flex-col justify-between sm:mt-6 hover:-translate-y-1 hover:scale-[1.01] transition-all duration-500 cursor-pointer"
+                  className="group editorial-border text-left rounded-2xl bg-[#E5E4DE]/60 dark:bg-[#141513]/80 hover:bg-[#E5E4DE]/90 dark:hover:bg-[#2a2d28] p-4 flex flex-col justify-between sm:mt-6 hover:-translate-y-1 hover:scale-[1.01] transition-all duration-500 cursor-pointer"
                 >
-                  <div className="editorial-border w-full aspect-[16/10] rounded-xl bg-[#F2F2EE] overflow-hidden mb-4 flex items-center justify-center">
+                  <div className="editorial-border w-full aspect-[16/10] rounded-xl bg-[#F2F2EE] dark:bg-[#1E201D] overflow-hidden mb-4 flex items-center justify-center">
                     {furnitureTile.product ? (
                       <img
                         src={furnitureTile.product.thumbnail}
@@ -152,15 +155,15 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
 
                   <div className="flex items-end justify-between gap-2">
                     <div>
-                      <span className="block text-[0.7rem] font-semibold tracking-[0.18em] text-[#9E7B56] mb-1">
+                      <span className="block text-[0.7rem] font-semibold tracking-[0.18em] text-[#9E7B56] dark:text-[#C49B6E] mb-1">
                         {furnitureTile.index}
                       </span>
-                      <p className="font-editorial text-2xl font-semibold text-[#222423] leading-tight">
+                      <p className="font-editorial text-2xl font-semibold text-[#222423] dark:text-[#F2F2EE] leading-tight">
                         {furnitureTile.label}
                       </p>
                     </div>
                     <span
-                      className="text-sm text-[#9E7B56] transition-transform duration-300 group-hover:translate-x-1"
+                      className="text-sm text-[#9E7B56] dark:text-[#C49B6E] transition-transform duration-300 group-hover:translate-x-1"
                       aria-hidden="true"
                     >
                       →
@@ -173,27 +176,27 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
         </div>
       </section>
 
-      {/* Featured Highlights (3-4 existing items) */}
+      {/* Featured Highlights */}
       <section aria-labelledby="featured-heading">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] mb-1">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] dark:text-[#C49B6E] mb-1">
               {t.hero.edition}
             </p>
             <h2
               id="featured-heading"
-              className="font-editorial text-3xl font-semibold text-[#222423]"
+              className="font-editorial text-3xl font-semibold text-[#222423] dark:text-[#F2F2EE]"
             >
               {t.hero.featuredTitle}
             </h2>
-            <p className="text-sm text-[#222423]/70 mt-1">
+            <p className="text-sm text-[#222423]/70 dark:text-[#C8C7C0] mt-1">
               {t.hero.featuredSubtitle}
             </p>
           </div>
 
           <Link
             to="/products"
-            className="text-sm font-semibold text-[#4A5240] hover:text-[#9E7B56] transition-colors"
+            className="text-sm font-semibold text-[#4A5240] dark:text-[#C49B6E] hover:text-[#9E7B56] dark:hover:text-[#F2F2EE] transition-colors"
           >
             {t.hero.viewAllProducts}
           </Link>
@@ -204,9 +207,9 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
             {Array.from({ length: 4 }, (_, index) => (
               <div
                 key={index}
-                className="hairline-border rounded-lg bg-[#E5E4DE] overflow-hidden"
+                className="hairline-border rounded-lg bg-[#E5E4DE] dark:bg-[#1E201D] overflow-hidden"
               >
-                <div className="aspect-square w-full shimmer" />
+                <div className="aspect-[4/3] w-full shimmer" />
                 <div className="p-4 flex flex-col gap-2.5">
                   <div className="h-3 w-2/5 rounded shimmer" />
                   <div className="h-3.5 w-full rounded shimmer" />
@@ -229,16 +232,19 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
         )}
       </section>
 
-      {/* Jurnal Kurasi (Article Preview Section) */}
-      <section className="pt-10 border-t border-[#222423]/10" aria-labelledby="journal-heading">
+      {/* Jurnal */}
+      <section
+        className="pt-10 border-t border-[#222423]/10 dark:border-white/10"
+        aria-labelledby="journal-heading"
+      >
         <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div>
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] mb-1">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] dark:text-[#C49B6E] mb-1">
               {t.journal.eyebrow}
             </p>
             <h2
               id="journal-heading"
-              className="font-editorial text-3xl font-semibold text-[#222423]"
+              className="font-editorial text-3xl font-semibold text-[#222423] dark:text-[#F2F2EE]"
             >
               {t.journal.homeHeading}
             </h2>
@@ -246,18 +252,17 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
 
           <Link
             to="/articles"
-            className="text-sm font-semibold text-[#4A5240] hover:text-[#9E7B56] transition-colors"
+            className="text-sm font-semibold text-[#4A5240] dark:text-[#C49B6E] hover:text-[#9E7B56] dark:hover:text-[#F2F2EE] transition-colors"
           >
             {t.journal.readAll}
           </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: 1 Large Featured Card (7 Columns) */}
           {featuredArticle && (
             <article className="lg:col-span-7 group">
               <Link to={`/articles/${featuredArticle.slug}`} className="block">
-                <div className="editorial-border aspect-[16/10] rounded-2xl bg-[#E5E4DE] overflow-hidden mb-4">
+                <div className="editorial-border aspect-[16/10] rounded-2xl bg-[#E5E4DE] dark:bg-[#1E201D] overflow-hidden mb-4">
                   <img
                     src={featuredArticle.coverImage}
                     alt={featuredArticle.title}
@@ -266,35 +271,34 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
                   />
                 </div>
 
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#9E7B56] mb-2">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#9E7B56] dark:text-[#C49B6E] mb-2">
                   {featuredArticle.category.toUpperCase()} •{' '}
                   {featuredArticle.readingTime}
                 </p>
 
-                <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#222423] leading-tight mb-2 group-hover:text-[#4A5240] transition-colors">
+                <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#222423] dark:text-[#F2F2EE] leading-tight mb-2 group-hover:text-[#4A5240] dark:group-hover:text-[#C49B6E] transition-colors">
                   {featuredArticle.title}
                 </h3>
 
-                <p className="text-sm text-[#222423]/75 leading-relaxed line-clamp-2 mb-3">
+                <p className="text-sm text-[#222423]/75 dark:text-[#C8C7C0] leading-relaxed line-clamp-2 mb-3">
                   {featuredArticle.excerpt}
                 </p>
 
-                <span className="text-xs font-semibold text-[#4A5240] group-hover:text-[#9E7B56] transition-colors">
+                <span className="text-xs font-semibold text-[#4A5240] dark:text-[#C49B6E] group-hover:text-[#9E7B56] dark:group-hover:text-[#F2F2EE] transition-colors">
                   {t.journal.readMore}
                 </span>
               </Link>
             </article>
           )}
 
-          {/* Right: 2 Stacked Compact Cards (5 Columns) */}
-          <div className="lg:col-span-5 divide-y divide-[#222423]/10">
+          <div className="lg:col-span-5 divide-y divide-[#222423]/10 dark:divide-white/10">
             {secondaryArticles.map((article) => (
               <article key={article.id} className="py-5 first:pt-0 last:pb-0 group">
                 <Link
                   to={`/articles/${article.slug}`}
                   className="flex items-start gap-4"
                 >
-                  <div className="editorial-border w-28 h-20 rounded-xl bg-[#E5E4DE] overflow-hidden shrink-0">
+                  <div className="editorial-border w-28 h-20 rounded-xl bg-[#E5E4DE] dark:bg-[#1E201D] overflow-hidden shrink-0">
                     <img
                       src={article.coverImage}
                       alt={article.title}
@@ -304,13 +308,15 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-[#9E7B56] mb-1">
+                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-[#9E7B56] dark:text-[#C49B6E] mb-1">
                       {article.category}
                     </p>
-                    <h3 className="font-editorial text-lg font-semibold text-[#222423] leading-snug mb-1.5 group-hover:text-[#4A5240] transition-colors">
+                    <h3 className="font-editorial text-lg font-semibold text-[#222423] dark:text-[#F2F2EE] leading-snug mb-1.5 group-hover:text-[#4A5240] dark:group-hover:text-[#C49B6E] transition-colors">
                       {article.title}
                     </h3>
-                    <p className="text-xs text-[#222423]/55">{article.date}</p>
+                    <p className="text-xs text-[#222423]/55 dark:text-[#A8A7A0]">
+                      {article.date}
+                    </p>
                   </div>
                 </Link>
               </article>
@@ -319,21 +325,21 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
         </div>
       </section>
 
-      {/* Brand Ethos 3-Column Strip + Catatan Kurasi */}
+      {/* Brand Ethos 3-Column Strip */}
       <section
         id="catatan-kurasi"
-        className="editorial-border rounded-2xl bg-[#E5E4DE]/55 p-7 sm:p-10 scroll-mt-24"
+        className="editorial-border rounded-2xl bg-[#E5E4DE]/55 dark:bg-[#1E201D] p-7 sm:p-10 scroll-mt-24"
       >
-        <div className="pb-8 mb-8 border-b border-[#222423]/8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div className="pb-8 mb-8 border-b border-[#222423]/8 dark:border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] mb-2">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9E7B56] dark:text-[#C49B6E] mb-2">
               {t.hero.curationNoteEyebrow}
             </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#222423] leading-tight">
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#222423] dark:text-[#F2F2EE] leading-tight">
               {t.hero.curationNoteTitle}
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm text-[#222423]/75 leading-relaxed">
+          <p className="lg:col-span-5 text-sm text-[#222423]/75 dark:text-[#C8C7C0] leading-relaxed">
             {t.hero.curationNoteBody}
           </p>
         </div>
@@ -343,16 +349,18 @@ function HomePage({ products = [], isLoading = false, onAddToCart }) {
             <div
               key={item.code}
               className={`md:px-6 first:md:pl-0 last:md:pr-0 ${
-                idx > 0 ? 'md:border-l md:border-[#222423]/10' : ''
+                idx > 0
+                  ? 'md:border-l md:border-[#222423]/10 dark:md:border-white/10'
+                  : ''
               }`}
             >
-              <span className="block text-xs font-semibold tracking-[0.16em] text-[#9E7B56] mb-2">
+              <span className="block text-xs font-semibold tracking-[0.16em] text-[#9E7B56] dark:text-[#C49B6E] mb-2">
                 {item.code}
               </span>
-              <h3 className="font-editorial text-2xl font-semibold text-[#222423] mb-2">
+              <h3 className="font-editorial text-2xl font-semibold text-[#222423] dark:text-[#F2F2EE] mb-2">
                 {item.title}
               </h3>
-              <p className="text-sm text-[#222423]/70 leading-relaxed">
+              <p className="text-sm text-[#222423]/70 dark:text-[#C8C7C0] leading-relaxed">
                 {item.desc}
               </p>
             </div>

@@ -38,24 +38,24 @@ function ProductDetailPage({ products = [], onAddToCart }) {
       <main className="max-w-[1200px] mx-auto px-6 py-10">
         <Link
           to="/products"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#222423]/75 hover:text-[#4A5240] transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#222423]/75 dark:text-[#C8C7C0] hover:text-[#4A5240] dark:hover:text-[#C49B6E] transition-colors mb-6"
         >
           {t.detail.backToCatalog}
         </Link>
 
         <div
-          className="editorial-border rounded-xl bg-[#E5E4DE] p-12 text-center"
+          className="editorial-border rounded-xl bg-[#E5E4DE] dark:bg-[#1E201D] p-12 text-center"
           role="alert"
         >
-          <p className="font-editorial text-2xl font-semibold text-[#222423] mb-2">
+          <p className="font-editorial text-2xl font-semibold text-[#222423] dark:text-[#F2F2EE] mb-2">
             {t.detail.notFoundTitle}
           </p>
-          <p className="text-sm text-[#222423]/70 mb-6">
+          <p className="text-sm text-[#222423]/70 dark:text-[#C8C7C0] mb-6">
             {t.detail.notFoundDesc}
           </p>
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#4A5240] hover:bg-[#3A4132] text-[#F2F2EE] text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#4A5240] hover:bg-[#3A4132] dark:bg-[#5D6750] dark:hover:bg-[#6A755B] text-[#F2F2EE] text-sm font-medium transition-colors"
           >
             {t.detail.backToCatalog}
           </Link>
@@ -98,14 +98,14 @@ function ProductDetailPage({ products = [], onAddToCart }) {
     <main className="max-w-[1200px] mx-auto px-6 py-10">
       <Link
         to="/products"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#222423]/75 hover:text-[#4A5240] transition-colors mb-6"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#222423]/75 dark:text-[#C8C7C0] hover:text-[#4A5240] dark:hover:text-[#C49B6E] transition-colors mb-6"
       >
         {t.detail.backToCatalog}
       </Link>
 
       <div className="detail-layout">
         <div className="detail-gallery">
-          <div className="editorial-border aspect-[4/3] rounded-xl bg-[#E5E4DE]/60 overflow-hidden flex items-center justify-center">
+          <div className="editorial-border aspect-[4/3] rounded-xl bg-[#E5E4DE]/60 dark:bg-[#1E201D] overflow-hidden flex items-center justify-center">
             <img
               src={activeImage}
               alt={title}
@@ -136,23 +136,23 @@ function ProductDetailPage({ products = [], onAddToCart }) {
           )}
         </div>
 
-        <div className="editorial-border rounded-xl bg-[#E5E4DE]/60 p-6 sm:p-8 flex flex-col gap-5">
+        <div className="editorial-border rounded-xl bg-[#E5E4DE]/60 dark:bg-[#1E201D] p-6 sm:p-8 flex flex-col gap-5">
           <div>
-            <span className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#9E7B56]">
+            <span className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#9E7B56] dark:text-[#C49B6E]">
               {t.hero.categories[category] || category}
             </span>
-            <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#222423] leading-tight mt-1.5">
+            <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#222423] dark:text-[#F2F2EE] leading-tight mt-1.5">
               {title}
             </h1>
           </div>
 
-          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#222423]/8">
-            <span className="text-2xl font-bold text-[#222423]">
+          <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#222423]/8 dark:border-white/10">
+            <span className="text-2xl font-bold text-[#222423] dark:text-[#F2F2EE]">
               {formatPrice(price)}
             </span>
 
             <span
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#222423]/80"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#222423]/80 dark:text-[#C8C7C0]"
               aria-label={`Rating ${rating} / 5`}
             >
               <svg
@@ -160,7 +160,7 @@ function ProductDetailPage({ products = [], onAddToCart }) {
                 height="16"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                className="text-[#9E7B56]"
+                className="text-[#9E7B56] dark:text-[#C49B6E]"
                 aria-hidden="true"
               >
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -169,55 +169,55 @@ function ProductDetailPage({ products = [], onAddToCart }) {
             </span>
           </div>
 
-          <p className="text-sm sm:text-base text-[#222423]/75 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#222423]/75 dark:text-[#C8C7C0] leading-relaxed">
             {description}
           </p>
 
           {/* Technical Automotive Specifications */}
-          <div className="rounded-lg bg-[#F2F2EE] editorial-border p-4 flex flex-col gap-2 text-xs">
-            <p className="font-bold uppercase tracking-[0.12em] text-[#9E7B56]">
+          <div className="rounded-lg bg-[#F2F2EE] dark:bg-[#141513] editorial-border p-4 flex flex-col gap-2 text-xs">
+            <p className="font-bold uppercase tracking-[0.12em] text-[#9E7B56] dark:text-[#C49B6E]">
               {t.detail.specsTitle}
             </p>
             {brand && (
-              <div className="flex items-center justify-between text-[#222423]/80">
+              <div className="flex items-center justify-between text-[#222423]/80 dark:text-[#C8C7C0]">
                 <span>{t.detail.brandLabel}</span>
-                <span className="font-semibold text-[#222423]">{brand}</span>
+                <span className="font-semibold text-[#222423] dark:text-[#F2F2EE]">{brand}</span>
               </div>
             )}
             {specs?.engine && (
-              <div className="flex items-center justify-between text-[#222423]/80">
+              <div className="flex items-center justify-between text-[#222423]/80 dark:text-[#C8C7C0]">
                 <span>{t.detail.engineLabel}</span>
-                <span className="font-semibold text-[#222423]">{specs.engine}</span>
+                <span className="font-semibold text-[#222423] dark:text-[#F2F2EE]">{specs.engine}</span>
               </div>
             )}
             {specs?.power && (
-              <div className="flex items-center justify-between text-[#222423]/80">
+              <div className="flex items-center justify-between text-[#222423]/80 dark:text-[#C8C7C0]">
                 <span>{t.detail.powerLabel}</span>
-                <span className="font-semibold text-[#222423]">{specs.power}</span>
+                <span className="font-semibold text-[#222423] dark:text-[#F2F2EE]">{specs.power}</span>
               </div>
             )}
             {specs?.transmission && (
-              <div className="flex items-center justify-between text-[#222423]/80">
+              <div className="flex items-center justify-between text-[#222423]/80 dark:text-[#C8C7C0]">
                 <span>{t.detail.transmissionLabel}</span>
-                <span className="font-semibold text-[#222423]">{specs.transmission}</span>
+                <span className="font-semibold text-[#222423] dark:text-[#F2F2EE]">{specs.transmission}</span>
               </div>
             )}
             {specs?.year && (
-              <div className="flex items-center justify-between text-[#222423]/80">
+              <div className="flex items-center justify-between text-[#222423]/80 dark:text-[#C8C7C0]">
                 <span>{t.detail.yearLabel}</span>
-                <span className="font-semibold text-[#222423]">{specs.year}</span>
+                <span className="font-semibold text-[#222423] dark:text-[#F2F2EE]">{specs.year}</span>
               </div>
             )}
             {warrantyInformation && (
-              <div className="flex items-center justify-between text-[#222423]/80">
+              <div className="flex items-center justify-between text-[#222423]/80 dark:text-[#C8C7C0]">
                 <span>{t.detail.warrantyLabel}</span>
-                <span className="font-medium text-[#222423]">{warrantyInformation}</span>
+                <span className="font-medium text-[#222423] dark:text-[#F2F2EE]">{warrantyInformation}</span>
               </div>
             )}
             {shippingInformation && (
-              <div className="flex items-center justify-between text-[#222423]/80">
+              <div className="flex items-center justify-between text-[#222423]/80 dark:text-[#C8C7C0]">
                 <span>{t.detail.shippingLabel}</span>
-                <span className="font-medium text-[#222423]">{shippingInformation}</span>
+                <span className="font-medium text-[#222423] dark:text-[#F2F2EE]">{shippingInformation}</span>
               </div>
             )}
           </div>
@@ -232,7 +232,7 @@ function ProductDetailPage({ products = [], onAddToCart }) {
 
           <div className="flex flex-col gap-3 mt-auto pt-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#222423]/65">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#222423]/65 dark:text-[#A8A7A0]">
                 {t.detail.quantity}
               </span>
 
@@ -261,7 +261,7 @@ function ProductDetailPage({ products = [], onAddToCart }) {
               type="button"
               onClick={() => onAddToCart(product, quantity)}
               disabled={stock === 0}
-              className="w-full py-3.5 px-6 rounded-md bg-[#4A5240] hover:bg-[#3A4132] text-[#F2F2EE] text-sm font-medium transition-colors cursor-pointer disabled:bg-[#E5E4DE] disabled:text-[#222423]/40 disabled:cursor-not-allowed"
+              className="w-full py-3.5 px-6 rounded-md bg-[#4A5240] hover:bg-[#3A4132] dark:bg-[#5D6750] dark:hover:bg-[#6A755B] text-[#F2F2EE] text-sm font-medium transition-colors cursor-pointer disabled:bg-[#E5E4DE] disabled:text-[#222423]/40 dark:disabled:bg-[#141513] dark:disabled:text-[#F2F2EE]/30 disabled:cursor-not-allowed"
             >
               {t.detail.addToCartFull}
             </button>

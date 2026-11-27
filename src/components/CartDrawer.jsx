@@ -13,24 +13,22 @@ function CartDrawer({ isOpen, onClose, cart = [], onUpdateQty, onRemove }) {
 
   return (
     <div className="fixed inset-0 z-60 flex justify-end" role="dialog" aria-modal="true" aria-label={t.drawer.title}>
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#222423]/25 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#222423]/35 dark:bg-black/60 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Drawer Panel */}
-      <aside className="relative z-10 w-full max-w-[400px] h-full bg-[#F2F2EE] border-l border-[#222423]/10 flex flex-col">
-        <div className="px-6 py-5 border-b border-[#222423]/10 flex items-center justify-between">
-          <h2 className="font-editorial text-2xl font-semibold text-[#222423]">
+      <aside className="relative z-10 w-full max-w-[400px] h-full bg-[#F2F2EE] dark:bg-[#141513] border-l border-[#222423]/10 dark:border-white/10 flex flex-col">
+        <div className="px-6 py-5 border-b border-[#222423]/10 dark:border-white/10 flex items-center justify-between">
+          <h2 className="font-editorial text-2xl font-semibold text-[#222423] dark:text-[#F2F2EE]">
             {t.drawer.title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.drawer.close}
-            className="w-8 h-8 rounded-md hover:bg-[#E5E4DE] text-[#222423]/70 hover:text-[#222423] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-md hover:bg-[#E5E4DE] dark:hover:bg-[#1E201D] text-[#222423]/70 dark:text-[#C8C7C0] hover:text-[#222423] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -38,7 +36,7 @@ function CartDrawer({ isOpen, onClose, cart = [], onUpdateQty, onRemove }) {
 
         <div className="flex-1 overflow-y-auto p-6">
           {cart.length === 0 ? (
-            <p className="text-sm text-[#222423]/65 text-center py-12">
+            <p className="text-sm text-[#222423]/65 dark:text-[#A8A7A0] text-center py-12">
               {t.drawer.empty}
             </p>
           ) : (
@@ -46,18 +44,18 @@ function CartDrawer({ isOpen, onClose, cart = [], onUpdateQty, onRemove }) {
               {cart.map((item) => (
                 <li
                   key={item.id}
-                  className="editorial-border rounded-lg bg-[#E5E4DE]/60 p-3 flex items-center gap-3"
+                  className="editorial-border rounded-lg bg-[#E5E4DE]/60 dark:bg-[#1E201D] p-3 flex items-center gap-3"
                 >
                   <img
                     src={item.thumbnail}
                     alt={item.title}
-                    className="w-20 h-14 rounded-md object-cover object-center bg-[#F2F2EE] shrink-0"
+                    className="w-20 h-14 rounded-md object-cover object-center bg-[#F2F2EE] dark:bg-[#141513] shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-[#222423] truncate">
+                    <p className="text-sm font-semibold text-[#222423] dark:text-[#F2F2EE] truncate">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#222423]/65 mb-2">
+                    <p className="text-xs text-[#222423]/65 dark:text-[#C8C7C0] mb-2">
                       {formatPrice(item.price * item.quantity)}
                     </p>
                     <div className="inline-flex items-center gap-2">
@@ -82,7 +80,7 @@ function CartDrawer({ isOpen, onClose, cart = [], onUpdateQty, onRemove }) {
                       <button
                         type="button"
                         onClick={() => onRemove(item.id)}
-                        className="text-xs text-[#9E7B56] hover:text-[#222423] transition-colors cursor-pointer"
+                        className="text-xs text-[#9E7B56] dark:text-[#C49B6E] hover:text-[#222423] dark:hover:text-white transition-colors cursor-pointer"
                       >
                         ✕
                       </button>
@@ -95,10 +93,12 @@ function CartDrawer({ isOpen, onClose, cart = [], onUpdateQty, onRemove }) {
         </div>
 
         {cart.length > 0 && (
-          <div className="p-6 border-t border-[#222423]/10 bg-[#E5E4DE]/45 flex flex-col gap-3">
+          <div className="p-6 border-t border-[#222423]/10 dark:border-white/10 bg-[#E5E4DE]/45 dark:bg-[#1E201D] flex flex-col gap-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[#222423]/75">{t.drawer.subtotal}</span>
-              <strong className="text-lg font-bold text-[#222423]">
+              <span className="text-[#222423]/75 dark:text-[#C8C7C0]">
+                {t.drawer.subtotal}
+              </span>
+              <strong className="text-lg font-bold text-[#222423] dark:text-[#F2F2EE]">
                 {formatPrice(subtotal)}
               </strong>
             </div>
@@ -107,14 +107,14 @@ function CartDrawer({ isOpen, onClose, cart = [], onUpdateQty, onRemove }) {
               <Link
                 to="/cart"
                 onClick={onClose}
-                className="editorial-border py-2.5 px-4 rounded-md bg-[#F2F2EE] hover:bg-white text-center text-xs font-semibold text-[#222423] transition-colors"
+                className="editorial-border py-2.5 px-4 rounded-md bg-[#F2F2EE] dark:bg-[#141513] hover:bg-white dark:hover:bg-[#2a2d28] text-center text-xs font-semibold text-[#222423] dark:text-[#F2F2EE] transition-colors"
               >
                 {t.drawer.viewCart}
               </Link>
               <Link
                 to="/checkout"
                 onClick={onClose}
-                className="py-2.5 px-4 rounded-md bg-[#4A5240] hover:bg-[#3A4132] text-center text-xs font-semibold text-[#F2F2EE] transition-colors"
+                className="py-2.5 px-4 rounded-md bg-[#4A5240] hover:bg-[#3A4132] dark:bg-[#5D6750] dark:hover:bg-[#6A755B] text-center text-xs font-semibold text-[#F2F2EE] transition-colors"
               >
                 {t.drawer.checkout}
               </Link>
